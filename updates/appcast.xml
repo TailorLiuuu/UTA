@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>UTA macOS updates</title>
     <item>
-      <title>UTA v0.1.0-preview.17 · build 30</title>
-      <pubDate>Tue, 17 Nov 2026 17:19:04 +0000</pubDate>
-      <sparkle:version>30</sparkle:version>
-      <sparkle:shortVersionString>0.1.0-preview.17</sparkle:shortVersionString>
+      <title>UTA v0.1.0-preview.18 · build 36</title>
+      <pubDate>Wed, 09 Dec 2026 15:33:51 +0000</pubDate>
+      <sparkle:version>36</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-preview.18</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
       <description>在 UTA 内检查更新、下载、验证并安装。请先断开 USB 并等待清理完成。</description>
-      <link>https://github.com/TailorLiuuu/UTA/releases/tag/v0.1.0-preview.17</link>
-      <enclosure url="https://github.com/TailorLiuuu/UTA/releases/download/v0.1.0-preview.17/UTA-0.1.0-macOS-arm64.dmg" length="3468049" type="application/octet-stream" sparkle:edSignature="IWEmYKevgmOAqyvtSzQyR3x2OIT4Eqkb3v/VrmY7ezEjKEKa3QHNjSQXcaLTlTBEPE1yMvAybE+uj9m3M18YBg=="></enclosure>
+      <link>https://github.com/TailorLiuuu/UTA/releases/tag/v0.1.0-preview.18</link>
+      <enclosure url="https://github.com/TailorLiuuu/UTA/releases/download/v0.1.0-preview.18/UTA-0.1.0-macOS-arm64.dmg" length="3470731" type="application/octet-stream" sparkle:edSignature="z4oRlS7TWkfDS8p52HDOezG2ftOEu4rwawrMwtn5SUwsi/NsgWGhqIX6F30ROb1rFWLqfIxd3fjXHrEKhwaxAw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: dDkKvPnaBv2k5bxne7q7sAjigz1kaOkA8/+MaZr0wxacC/ny4ntGS+jL5hYsKEMVsiB0WUaXR+DJSAwTK9qWAQ==
+edSignature: yItyS/bzZnd1AzdKN+l1G2iHOGePgN1fTIRqKksASTjg9h940g20jKAc0dKvq8uy6jbXF5QXqNG9RH1BohNvAA==
 length: 1284
 -->
