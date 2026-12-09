@@ -58,6 +58,29 @@ class AssignmentTests(unittest.TestCase):
         with patch.object(self.c,'background') as work:
             self.assertTrue(self.request()['started']);work.assert_called_once()
 
+    def test_confirmed_release_survives_old_server_offline_and_reassignment(self):
+        self.session()
+        with patch.object(client, 'remote_json', return_value={}):
+            self.c.disconnect('2-1')
+        with patch.object(client, 'remote_json', side_effect=RuntimeError('old server offline')) as remote:
+            self.c.disconnect('2-1')
+            remote.assert_not_called()
+        self.assertFalse(self.c.sessions['2-1']['remote_cleanup_pending'])
+        self.c.devices = [dict(busid='2-1', name='test', vidpid='1234:5678', serial='')]
+        with patch.object(client, 'inspect_devices', return_value={}), \
+             patch.object(client, 'remote_json', return_value={'root': False}) as remote:
+            self.c.connect('2-1', self.b, access_mode='standard')
+        remote.assert_called_once_with(self.b, ['doctor'])
+        self.assertEqual(self.c.sessions['2-1']['server_id'], self.b['id'])
+
+    def test_unconfirmed_local_history_still_requires_remote_cleanup(self):
+        self.session('local')
+        self.c.sessions['2-1']['nodes'] = []
+        with patch.object(client, 'remote_json', side_effect=RuntimeError('offline')) as remote:
+            self.c.disconnect('2-1')
+        remote.assert_called_once()
+        self.assertTrue(self.c.sessions['2-1']['remote_cleanup_pending'])
+
     def test_same_server_auto_reconnect_is_not_rejected_as_foreign(self):
         self.session('waiting_reconnect',reconnect_deadline=time.time()+60)
         with self.c.lock: self.c.require_assignment_available('2-1',self.a)

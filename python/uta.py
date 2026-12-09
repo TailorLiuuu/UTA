@@ -558,6 +558,14 @@ class Controller:
             old = copy.deepcopy(self.sessions.get(busid))
         if not old:
             return
+        # A confirmed release remains valid even if the old server goes offline.
+        # Reassignment calls disconnect again; do not recreate a cleanup debt.
+        if (old.get("state") == "local" and old.get("remote_cleanup_pending") is False
+                and not old.get("nodes") and not old.get("reconnect_deadline", 0)
+                and busid not in self.processes):
+            self.update(busid, message="已释放，可选择其他服务器", cleanup_error=None,
+                        raw_error=None, cleanup_retry_at=0)
+            return
         self.update(busid, state="disconnecting", nodes=[], remote_cleanup_pending=True,
                     disconnect_reason=reason, message="正在自动释放云端设备…")
         # Persist before attempting SSH so an offline cleanup survives app restart.

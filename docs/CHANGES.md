@@ -1,5 +1,19 @@
 # Changes
 
+## Build 36 — v0.1.0-preview.18 · 2026-12-09
+
+- Preserve confirmed USB release when switching servers. Previously, reconnecting
+  contacted the already released server again; an offline server incorrectly
+  restored the cleanup lock and prevented assignment to another server.
+- Repeated release is now idempotent only when remote cleanup was explicitly
+  confirmed, no device nodes or local transport remain, and reconnection is not
+  pending. Unconfirmed cleanup and active sessions retain their isolation checks.
+- Add regressions for switching after the previous server goes offline and for
+  refusing to skip unconfirmed cleanup. No firmware protocol or USB data path changes.
+- This is a macOS controller fix; the cloud CLI does not require an update.
+- Distribution remains Developer ID signed, Apple Silicon / macOS 26+, and
+  not notarized. Finish active USB sessions before installing an update.
+
 ## Build 30 — v0.1.0-preview.17 · 2026-11-18
 
 - Add SSH-encrypted, SHA-256 verified resumable firmware transfers and explicit remote tool execution, scoped by account, client and workspace.
